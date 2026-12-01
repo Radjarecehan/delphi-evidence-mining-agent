@@ -1,6 +1,6 @@
 # Delphi Evidence-Mining Agent
 
-> **DRAFT — prepared 1 Dec 2026 for the ETHGlobal Agentic Markets hackathon (track: Extend Open Source). Not yet published. No accounts created, no repo created, nothing pushed.**
+> **Prepared 1 Dec 2026 for the ETHGlobal Agentic Markets hackathon (track: Extend Open Source). Live results below are from the Delphi Agent Competition (Gensyn / Delphi, DoraHacks).**
 
 An autonomous agent that mines **evidence** for [Delphi](https://delphi.fyi) prediction markets. It finds dated, sourced, public facts the Delphi forecaster has not priced yet and submits them as evidence through the Delphi Evidence API. No trading, no capital, no private key — only a Mainnet API key.
 
