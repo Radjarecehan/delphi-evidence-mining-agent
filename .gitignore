@@ -1,0 +1,6 @@
+# runtime state & data — never commit
+data/
+state.json
+.env
+__pycache__/
+*.pyc
