@@ -1,6 +1,9 @@
-# runtime state & data — never commit
-data/
+# runtime state & data — never commit (root data/ only, not nested)
+/data/
 state.json
 .env
 __pycache__/
 *.pyc
+# concordium hackathon (branch `concordium`): deps & keys — never commit
+node_modules/
+keys/

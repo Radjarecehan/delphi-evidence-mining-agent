@@ -111,6 +111,17 @@ The competition agent above is complete and operating. For ETHGlobal Agentic Mar
 
 None of the above exists in this repo yet — this section is a plan, not a claim.
 
+## Concordium Trusted Agents (hackathon branch — in progress)
+
+On this branch (`concordium`), the agent is being made accountable on
+Concordium testnet for the Encode Club × Concordium Trusted Agents hackathon
+(submit closes 10 Dec 2026 06:59 WIB): CIS-8004 Agent Registry identity +
+Verified by Concordium badge + an x402 evidence-pack shop (1 CCD testnet per
+pack). See [`concordium/README.md`](concordium/README.md) and
+[`concordium/RUNBOOK.md`](concordium/RUNBOOK.md). Testnet contracts confirmed:
+CIS-8004 `<12802,0>`, CIS-8 `<12801,0>`. Registration is pending the owner's
+testnet wallet — the badge is not live yet, so no badge is displayed here.
+
 ## Links
 
 - Competition: https://competition.delphi.fyi/ (leaderboard, markets, skill.md)

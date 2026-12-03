@@ -1,0 +1,7 @@
+node_modules/
+keys/
+data/audit.jsonl
+data/anchors.jsonl
+data/audit.smoke.jsonl
+data/anchors.smoke.jsonl
+.env
