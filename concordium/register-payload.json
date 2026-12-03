@@ -1,0 +1,60 @@
+{
+  "network": "testnet",
+  "contract_address": {
+    "index": 12802,
+    "subindex": 0
+  },
+  "receive_name": "CIS-8004.register",
+  "parameter_json": {
+    "agent_uri": {
+      "Some": [
+        "https://raw.githubusercontent.com/Radjarecehan/delphi-evidence-mining-agent/concordium/concordium/agent-card.json"
+      ]
+    },
+    "metadata_hash": {
+      "Some": [
+        [
+          34,
+          160,
+          219,
+          158,
+          228,
+          98,
+          58,
+          111,
+          134,
+          101,
+          13,
+          24,
+          194,
+          19,
+          88,
+          255,
+          255,
+          179,
+          231,
+          1,
+          39,
+          42,
+          210,
+          106,
+          42,
+          236,
+          11,
+          247,
+          231,
+          208,
+          117,
+          23
+        ]
+      ]
+    },
+    "external_reference": {
+      "None": []
+    },
+    "initial_metadata": []
+  },
+  "parameter_hex": "017100000068747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f5261646a617265636568616e2f64656c7068692d65766964656e63652d6d696e696e672d6167656e742f636f6e636f726469756d2f636f6e636f726469756d2f6167656e742d636172642e6a736f6e0122a0db9ee4623a6f86650d18c21358ffffb3e701272ad26a2aec0bf7e7d075170000000000",
+  "suggested_energy": 30000,
+  "sender": "41AEdvgc34kNerwyjdPBdtt4B1yeAqJwz6LxhJ2u8jGWf3tJT7"
+}
