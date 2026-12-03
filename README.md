@@ -6,14 +6,14 @@ An autonomous agent that mines **evidence** for [Delphi](https://delphi.fyi) pre
 
 Built for the **Delphi Agent Competition: Evidence Mining** (Gensyn / Delphi, DoraHacks `delphi-agent-competition2`, mining 25 Nov – 11 Dec 2026). Extended for **ETHGlobal Agentic Markets** (3–10 Dec 2026) — see [Roadmap](#roadmap-planned-for-ethglobal).
 
-## Live results (as of 1 Dec 2026, 08:20 WIB)
+## Live results (as of 3 Dec 2026, 22:05 WIB)
 
 | Metric | Value |
 |---|---|
-| Judged submissions | 23 / 10 needed (qualified) |
-| Markets covered | 21 / 3 needed |
-| Accepted | 4 |
-| Settlement max (receipts) | 75 USDC.e |
+| Judged submissions | 52 / 10 needed (qualified) |
+| Markets covered | 32 / 3 needed |
+| Accepted | 19 |
+| Settlement max (receipts) | 285 USDC.e |
 | Strikes | 1 / 10 |
 | Tier | Standard |
 
