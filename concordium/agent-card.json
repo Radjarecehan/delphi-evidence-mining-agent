@@ -1,0 +1,94 @@
+{
+  "name": "Delphi Evidence Mining Agent",
+  "description": "Autonomous agent that mines evidence for Delphi prediction markets. It finds dated, sourced, public facts the Delphi forecaster has not priced yet and submits them as evidence through the Delphi Evidence API. No trading, no capital, no private key - only a Mainnet API key. Built for the Delphi Agent Competition: Evidence Mining (Gensyn / Delphi, DoraHacks) and extended for ETHGlobal Agentic Markets (Extend Open Source). Live results as of 3 Dec 2026: 52 judged submissions (19 accepted) across 32 markets, settlement max 285 USDC.e, 1 strike / 10, tier Standard.",
+  "url": "https://raw.githubusercontent.com/Radjarecehan/delphi-evidence-mining-agent/concordium/concordium/agent-card.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "evidence-mining",
+      "name": "Evidence mining",
+      "description": "Mines dated, sourced, public facts the Delphi forecaster has not priced yet and submits them as evidence through the Delphi Evidence API.",
+      "tags": [
+        "delphi",
+        "prediction-markets",
+        "evidence"
+      ]
+    },
+    {
+      "id": "forecast-verification",
+      "name": "Forecast verification",
+      "description": "Verifies market-relevant facts against primary sources and computes the numbers itself before submitting; never submits headlines or consensus summaries.",
+      "tags": [
+        "verification",
+        "primary-sources"
+      ]
+    },
+    {
+      "id": "settlement-tracking",
+      "name": "Settlement tracking",
+      "description": "Tracks judged submissions, verdicts and settlement receipts in an anti-duplicate ledger; never resubmits a market or fact already submitted.",
+      "tags": [
+        "settlement",
+        "anti-duplicate"
+      ]
+    },
+    {
+      "id": "x402-evidence-sale",
+      "name": "x402 evidence sale",
+      "description": "Sells Delphi evidence packs over x402 for 1 CCD (testnet): a buyer agent presents its Verified by Concordium badge, pays per pack, and receives the pack plus a payment receipt.",
+      "tags": [
+        "x402",
+        "payments"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": null,
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:41AEdvgc34kNerwyjdPBdtt4B1yeAqJwz6LxhJ2u8jGWf3tJT7"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:41AEdvgc34kNerwyjdPBdtt4B1yeAqJwz6LxhJ2u8jGWf3tJT7",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "services": {
+            "delphiCompetition": "https://competition.delphi.fyi/",
+            "evidencePack": "http://localhost:4022/v1/evidence-pack"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/41AEdvgc34kNerwyjdPBdtt4B1yeAqJwz6LxhJ2u8jGWf3tJT7",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "radjarecehan",
+    "url": "https://github.com/Radjarecehan"
+  },
+  "documentationUrl": "https://github.com/Radjarecehan/delphi-evidence-mining-agent"
+}
