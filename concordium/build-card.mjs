@@ -24,7 +24,11 @@ import { dirname, join } from "node:path";
 import { mcpCall } from "./mcp.mjs";
 
 const dir = dirname(fileURLToPath(import.meta.url));
-const content = JSON.parse(readFileSync(join(dir, "agent-card.content.json"), "utf8"));
+// DELPHI_CARD_CONTENT overrides the content file (default agent-card.content.json);
+// DELPHI_CARD_OUT overrides the output file (default agent-card.json).
+const contentFile = process.env.DELPHI_CARD_CONTENT ?? "agent-card.content.json";
+const outFile = process.env.DELPHI_CARD_OUT ?? "agent-card.json";
+const content = JSON.parse(readFileSync(join(dir, contentFile), "utf8"));
 
 const owner = process.env.DELPHI_OWNER_ACCOUNT;
 if (!owner) {
@@ -59,7 +63,7 @@ if (localHash !== built.metadata_hash_hex) {
 }
 if (built.token_address) console.log("token_address:", built.token_address);
 
-writeFileSync(join(dir, "agent-card.json"), json);
-console.log("wrote concordium/agent-card.json (" + Buffer.byteLength(json) + " bytes)");
+writeFileSync(join(dir, outFile), json);
+console.log(`wrote concordium/${outFile} (${Buffer.byteLength(json)} bytes)`);
 console.log("Host it byte-identical at:", agentUri);
 console.log("Then pin it on chain with build_set_agent_uri (see RUNBOOK.md step 7).");

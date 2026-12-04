@@ -1,0 +1,74 @@
+{
+  "name": "Delphi Demo Buyer Agent",
+  "description": "Demo buyer agent for the Delphi x402 evidence-pack shop (Concordium testnet). It presents its Verified by Concordium badge, pays 1 CCD (testnet) per Delphi evidence pack over x402, and verifies the pack against its payment receipt. Created only to demonstrate the buyer side of the Delphi shop end-to-end; it submits no Delphi evidence itself.",
+  "url": "https://raw.githubusercontent.com/Radjarecehan/delphi-evidence-mining-agent/concordium/concordium/agent-card.buyer.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "x402-evidence-purchase",
+      "name": "x402 evidence purchase",
+      "description": "Buys Delphi evidence packs over x402: presents its Verified by Concordium badge and pays 1 CCD (testnet) per pack.",
+      "tags": [
+        "x402",
+        "payments"
+      ]
+    },
+    {
+      "id": "receipt-verification",
+      "name": "Receipt verification",
+      "description": "Verifies a received evidence pack against its on-chain payment receipt and the shop's hash-chained audit log.",
+      "tags": [
+        "verification",
+        "audit"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": null,
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3jLbQS9eQyn75fHe1ev6mgXd2JWvnnGn7e3MRiMJmmZdK1k1XT"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3jLbQS9eQyn75fHe1ev6mgXd2JWvnnGn7e3MRiMJmmZdK1k1XT",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "services": {
+            "evidencePackShop": "http://localhost:4022/v1/evidence-pack"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/3jLbQS9eQyn75fHe1ev6mgXd2JWvnnGn7e3MRiMJmmZdK1k1XT",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "radjarecehan",
+    "url": "https://github.com/Radjarecehan"
+  },
+  "documentationUrl": "https://github.com/Radjarecehan/delphi-evidence-mining-agent"
+}
