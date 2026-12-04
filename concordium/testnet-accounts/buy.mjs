@@ -40,13 +40,23 @@ for (let i = 1; i <= count; i++) {
   const req = required.accepts[0];
   console.log(`buy ${i}: 402 price ${req.amount} ${req.asset} payTo ${req.payTo} feePayer ${req.extra?.feePayer ?? "?"}`);
   const { payload } = await scheme.createPaymentPayload(2, req);
+  // The v2 PaymentPayload the facilitator verifies is { x402Version, accepted,
+  // payload }: `accepted` is the requirements the client accepted — without it
+  // the facilitator cannot check scheme/network and rejects the payload.
   const paid = await fetch(`${base}/v1/evidence-pack`, {
     headers: {
       "delphi-agent": badge,
-      "payment-signature": encodePaymentSignatureHeader({ x402Version: 2, payload }),
+      "payment-signature": encodePaymentSignatureHeader({ x402Version: 2, accepted: req, payload }),
     },
   });
-  const body = await paid.json();
+  const text = await paid.text();
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    console.error(`buy ${i}: expected JSON, got HTTP ${paid.status}:`, text.slice(0, 500));
+    process.exit(1);
+  }
   if (paid.status !== 200) {
     console.error(`buy ${i}: expected 200, got ${paid.status}:`, JSON.stringify(body).slice(0, 500));
     process.exit(1);
