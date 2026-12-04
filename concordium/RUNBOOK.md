@@ -10,34 +10,28 @@ Browser Wallet). Never paste a private key into chat, a file, or a log.
 
 ---
 
-## Step 1 — Wallet + faucet [USER, ~30 mnt] — BLOCKED
+## Step 1 — Wallet + faucet — DONE ✓ 3 Des 2026 23:38 WIB (user)
 
-1. Install the **Concordium Browser Wallet** (Chrome extension) and switch
-   it to **testnet**.
-2. Create an account. Record its address — this is `<ADDR>` and becomes
-   `DELPHI_OWNER_ACCOUNT` for every step below.
-3. Claim the faucet (**20.000 CCD, once per account**): in the wallet,
-   Accounts → Activity → **Request CCD**. Alternative (same result):
-   `PUT https://wallet-proxy.testnet.concordium.com/v0/testnetGTUDrop/<ADDR>`.
-4. Do NOT send any CCD to this account before claiming (faucet only works
-   for accounts with no incoming tx).
+Owner account `41AEdvgc34kNerwyjdPBdtt4B1yeAqJwz6LxhJ2u8jGWf3tJT7`, faucet
+20.000 CCD (tx `9c6f4254…f61`). This is `<ADDR>` / `DELPHI_OWNER_ACCOUNT`
+for every step below.
 
-## Step 2 — Encode project page [USER, ~30 mnt] — BLOCKED
+## Step 2 — Encode project page — DONE ✓ 3 Des 2026 (via browser task)
 
-1. Create the project on Encode Club
-   (https://www.encodeclub.com/programmes/concordium-trusted-agents-hackathon),
-   add the team, write the idea (Delphi + verified identity + x402).
-2. **Checkpoint 1 (22 Nov) already passed — eligibility UNVERIFIED.** Ask in
-   the Encode Discord / office hours (Tue & Fri 15:00 UTC; last one
-   8 Des 15:00 UTC) whether a project created after Checkpoint 1 is still
-   eligible. Do this immediately after creating the page.
+Project created: "Delphi Evidence-Mining Agent — Trusted Agent with Verified Identity + x402". Dashboard: https://www.encodeclub.com/my-programmes/concordium-trusted-agents-hackathon. Team join code f937b5a3 (valid to 10 Dec 23:19). Checkpoint 1 question sent via "Ask Yashar" form — answer to abidilumam09@gmail.com; page says "Programme has started but you can still apply!" (no disqualification statement found). Discord question still needs user's Discord login.
 
-## Step 3 — Testnet identity [USER, ~1 jam] — BLOCKED
+## Step 3 — Testnet identity — DONE ✓
 
-Create an identity in the Browser Wallet via the **testnet Identity Provider**
-(IP index 0). Testnet identities are issued **without verification — no
-documents, no KYC** (official docs + concordium.blog). The wallet stores
-`identity.json`; keep it safe, never share it.
+- Delphi owner: identity created by the user in the Browser Wallet via the
+  testnet Identity Provider (IP index 0), issued **without verification — no
+  documents, no KYC**.
+- Demo accounts (buyer + sponsor): identity created on this VM 4 Des ~21:00 WIB
+  via `concordium/testnet-accounts/identity.mjs` (adapted from Warrant's
+  `scripts/identity.ts`; seed + identity in `testnet-accounts/keys/`, mode 0600,
+  gitignored). Accounts deployed via `accounts.mjs` (buyer
+  `3jLbQS9eQyn75fHe1ev6mgXd2JWvnnGn7e3MRiMJmmZdK1k1XT`, sponsor
+  `3RLUgoSJi5372ayfXseti7YLdpaDn17jSTDub6PinvrsqguFB9`), each faucet-funded
+  20.000 CCD via `PUT /v0/testnetGTUDrop/<ADDR>`.
 
 ## Step 4 — Confirm testnet contracts — DONE ✓
 
@@ -61,128 +55,134 @@ import('./concordium/mcp.mjs').then(async ({ mcpCall }) => {
 Note: the MCP endpoint needs an `initialize` handshake before `tools/call`
 (`concordium/mcp.mjs` does this; a bare `curl tools/call` hangs).
 
-## Step 5 — Build the Agent Card — SCAFFOLDED (needs step 1)
+## Step 5 — Build the Agent Card — DONE ✓
 
-Content is fixed in `concordium/agent-card.content.json` (name, description,
-skills, services, provider). Build it once the owner account exists:
+- Delphi card: `concordium/agent-card.json`, sha256
+  `ce21d714fc74b1a3d126950725332eaf86e1805ceef029a0fdcf5988164c9c7e`,
+  served byte-identical at
+  `https://raw.githubusercontent.com/Radjarecehan/delphi-evidence-mining-agent/concordium/concordium/agent-card.json`.
+- Buyer card: `concordium/agent-card.buyer.json`, sha256
+  `b4eedf3c1d7e60bf557e87391d02eb505aeec9fca185d16b22027ff369f54810`,
+  served byte-identical at the matching raw.githubusercontent URL.
+- `build-card.mjs` accepts `DELPHI_CARD_CONTENT` / `DELPHI_CARD_OUT` overrides
+  for the buyer card; both cards were rebuilt with their real `token_id` and
+  pinned via `build_set_agent_uri` (step 7). Verify any time:
+  `curl -s <card-url> | sha256sum` — must equal the on-chain metadata hash.
 
-```sh
-DELPHI_OWNER_ACCOUNT=<ADDR> node concordium/build-card.mjs
-# writes concordium/agent-card.json, prints SHA-256 (local == MCP's hash)
-```
-
-Then commit + push this branch so the card is served byte-identical at
-`https://raw.githubusercontent.com/Radjarecehan/delphi-evidence-mining-agent/concordium/concordium/agent-card.json`,
-and verify:
-
-```sh
-curl -s <card-url> | sha256sum   # must equal the printed metadata_hash_hex
-```
-
-## Step 6 — CIS-8 binding (EVM `0xF6a7…`) — BLOCKED (needs EVM key)
+## Step 6 — CIS-8 binding (EVM `0xF6a7…`) — SKIPPED (EVM key unknown)
 
 Binds the Delphi EVM wallet `0xF6a720cf9E54a33DfBb425AE0e9087A96eFA55F3` to
-the Concordium account, so the badge also proves the Ethereum agent.
+the Concordium account, so the badge also proves the Ethereum agent. The
+key holder is unknown and the key is never hunted or requested via chat.
+Registration native-only (step 7) is still valid and still meets the
+hackathon requirement (≥1 Concordium component). Noted in the submission as
+a follow-up (needs the key owner's personal-sign).
 
-1. Get the canonical bytes (pure off-chain, no key needed):
-   `build_cis8_canonical_bytes` with `concordium_account=<ADDR>`,
-   `external_namespace="eip155:1"`, `external_key_namespace="eip155:1"`,
-   `external_key_type="secp256k1-uncompressed"`,
-   `external_public_key_hex=<uncompressed pubkey hex, no 0x>`,
-   `proof_scheme="ethereum-personal-sign"`.
-2. Sign those bytes with the EVM key via **personal-sign** (ethereum
-   `personal_sign`, i.e. `\x19Ethereum Signed Message:\n<len>` prefix).
-   The key holder signs locally (vault / local signer) — **never paste the
-   key anywhere**.
-3. `build_cis8_register` with the external key + proof `{scheme:
-   "ethereum-personal-sign", signature_hex}` + `sender=<ADDR>`, then sign +
-   submit the payload with `x402-sidecar/src/sign-submit.mjs` (step 7's tool).
-4. **If the EVM private key is not available: SKIP THIS STEP.** Registration
-   native-only (step 7) is still valid and still meets the hackathon
-   requirement (≥1 Concordium component). Note it in the submission as a
-   follow-up (needs the key owner's signature).
+## Step 7 — Register the agent on chain — DONE ✓
 
-## Step 7 — Register the agent on chain — BLOCKED (needs steps 1, 3, 5)
+- Delphi agent **#1707**, badge `JyP9X7b2cpmcuXwF1VmGY` — registration tx
+  `8edf43e2fa715cc96824a5c6479118e7162efd039c5bc4a3168b6aaaa12f3d87`
+  (block 51.628.602, fee 23,1645 CCD, 3 Des 23:45 WIB); `set_agent_uri` tx
+  `7613bea245b141f15c45cbe0a96bab4a90d873d9872021c714bccd99b67cf38d`
+  (block 51.629.443, fee 18,276208 CCD, 4 Des 00:13 WIB).
+- Buyer agent **#1749**, badge `JyP9XuZFjuibkmv33gFeY` — registration tx
+  `adc8968c4e88d9fa2906b98f807ee1996e31c914fe7c9a5cd50f2a879c88e45a`
+  (block 51.666.923); `set_agent_uri` tx
+  `c9c588e9d34aa5827ab1cc72e9c1a8af1dde5c6a160829448abc049be508cc53`
+  (both 4 Des ~21:02 WIB, signed with the buyer key via
+  `x402-sidecar/src/sign-submit.mjs`).
+- Notes: `build_register` was called WITHOUT `external_reference` (the Cis10
+  variant rejects on testnet); the card is rebuilt with the real `token_id`
+  and pinned via `build_set_agent_uri` afterwards. Payloads saved as
+  `concordium/register-payload.json`, `set-agent-uri-payload.json`,
+  `register-payload-buyer.json`, `set-agent-uri-payload-buyer.json`.
 
-1. Build the register payload (sign-ready, no key needed):
-   `build_register` with `sender=<ADDR>` and, if the card is already built,
-   `agent_uri=<card-url>` + `metadata_hash_hex=<sha256>`.
-   **Do NOT pass `external_reference`** — the Cis10 variant currently
-   rejects on testnet (tool note, verified in schema 4 Des 2026). CIS-8
-   binding is done separately (step 6), as in the Warrant reference flow.
-2. Save the payload JSON, sign + submit (user-operated, testnet only):
-   ```sh
-   DELPHI_SIGN_KEY=<64-hex testnet account key> \
-   DELPHI_SIGN_ADDRESS=<ADDR> \
-   node concordium/x402-sidecar/src/sign-submit.mjs register-payload.json
-   # prints the tx hash + CCDScan testnet link
-   ```
-   (Or sign in the Browser Wallet with the same payload.)
-3. Record the `token_id` + badge (Base58Check) from the result
-   (`agents_by_owner` with `owner_account=<ADDR>` lists it).
-4. If the card was built before registration, rebuild it with the token id
-   and pin it:
-   ```sh
-   DELPHI_OWNER_ACCOUNT=<ADDR> DELPHI_TOKEN_ID=<n> node concordium/build-card.mjs
-   # then build_set_agent_uri { token_id, agent_uri, metadata_hash_hex, sender }
-   # and submit the payload the same way as above
-   ```
+## Step 8 — Verify end-to-end — DONE ✓
 
-## Step 8 — Verify end-to-end — BLOCKED (needs step 7)
+- Delphi badge: `curl -s "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9X7b2cpmcuXwF1VmGY"`
+  → `badge_valid: true`, `issues: []`, `on_chain.status: "Active"`,
+  `hash_matches_on_chain: true` (re-verified 4 Des ~21:00 WIB).
+- Buyer badge: `.../badge-check/JyP9XuZFjuibkmv33gFeY` → `badge_valid: true`,
+  `issues: []` (4 Des ~21:12 WIB, after the badge-check cache caught up with
+  the rebuilt card — see step 10 note).
+- Badge strings + badge-check links are in `concordium/README.md` and
+  `concordium/EVIDENCE.md`.
 
-```sh
-# MCP verify (token_id from step 7)
-node -e "
-import('./concordium/mcp.mjs').then(async ({ mcpCall }) => {
-  console.log(await mcpCall('verify_agent_card', { token_id: <n> }));
-});"
-# expect match: true
-curl -s "https://agent-registry-mcp.concordium.com/v1/badge-check/<badge>"
-# expect badge_valid: true, on_chain.status: "Active", hash_matches_on_chain: true
-```
-
-Then add the badge to the repo README (badge string + badge-check link).
-
-## Step 9 — x402 sidecar — SCAFFOLDED + SMOKE-TESTED 6/6 (needs step 3 to run live)
+## Step 9 — x402 sidecar — DONE ✓ LIVE 4 Des 2026 ~21:00 WIB
 
 See `concordium/x402-sidecar/README.md`. Install + smoke test (offline):
 
 ```sh
 cd concordium/x402-sidecar && npm install && npm run smoke
+# SMOKE OK 6/6 (re-verified 4 Des ~21:10 WIB after a fix: smoke.mjs now clears
+# the persisted smoke audit log first, so the "2 refused requests" count is exact)
 ```
 
-Live run needs the testnet accounts from step 3 (pay-to + sponsor):
+Live run (demo sponsor + buyer accounts from `concordium/testnet-accounts/`,
+created 4 Des ~21:00 WIB — testnet identity IP 0, no KYC; each faucet-funded
+20.000 CCD):
 
 ```sh
-DELPHI_PAY_TO=<ADDR> DELPHI_SPONSOR_ADDRESS=<sponsor ADDR> \
+DELPHI_PAY_TO=41AEdvgc34kNerwyjdPBdtt4B1yeAqJwz6LxhJ2u8jGWf3tJT7 DELPHI_SPONSOR_ADDRESS=3RLUgoSJi5372ayfXseti7YLdpaDn17jSTDub6PinvrsqguFB9 \
 DELPHI_SPONSOR_KEY=<sponsor 64-hex key> npm start
 # http://localhost:4022 — GET /v1/evidence-pack is x402-protected (1 CCD)
 ```
 
-## Step 10 — Live demo test — BLOCKED (needs step 9 live + a buyer agent)
+Fixes found during the live run (4 Des ~21:15 WIB):
+- **F1 — buyer `PaymentPayload` must include `accepted`:** the facilitator's
+  `verify()` reads `payload.accepted.scheme`; `buy.mjs` first sent only
+  `{x402Version, payload}` and the sidecar 500'd. Fixed in
+  `testnet-accounts/buy.mjs` (sends `{x402Version, accepted: req, payload}`)
+  and hardened `x402-sidecar/src/settler.mjs` (verify/settle wrapped in
+  try/catch → malformed payloads now return 402, never 500).
+- **F2 — smoke audit file persists:** `smoke.mjs` now deletes
+  `data/audit.smoke.jsonl` + `anchors.smoke.jsonl` before spawning.
 
-1. Register a second testnet agent (buyer) the same way (steps 1, 3, 7) or
-   reuse any registered testnet agent whose owner account you control.
-2. Buyer flow: `GET /v1/evidence-pack` with header `delphi-agent: <badge>`
-   → answer the `402 PAYMENT-REQUIRED` challenge from the badge owner's
-   account → receive the pack.
-3. Check: payment tx on CCDScan testnet; `GET /audit` shows the served
-   record and a chain `ok: true`; an anchor tx appears after every 5 packs.
+## Step 10 — Live demo test — DONE ✓ 4 Des 2026 ~21:16–21:21 WIB
 
-## Step 11 — Collect evidence links — BLOCKED (needs step 10)
+Buyer agent **#1749** (`JyP9XuZFjuibkmv33gFeY`, owner
+`3jLbQS9eQyn75fHe1ev6mgXd2JWvnnGn7e3MRiMJmmZdK1k1XT`) bought **5 packs × 1 CCD**
+via `concordium/testnet-accounts/buy.mjs` (`DELPHI_BUY_COUNT=5`):
 
-Minimum 3 CCDScan testnet links: registration tx, x402 payment tx, audit-log
-anchor tx (+ CIS-8 binding tx if step 6 was done, + `set_agent_uri` tx).
-Plus: badge-check link, agent-card URL, repo URL.
+1. `GET /v1/evidence-pack` with header `delphi-agent: <badge>` → answer the
+   `402 PAYMENT-REQUIRED` challenge from the badge owner's account → pack served.
+2. Payment txs (all finalized `success`): `457404a3…`, `81892452…`,
+   `d4620452…`, `82b160fb…`, `00ce8289…` (full hashes in `EVIDENCE.md`).
+3. Check: owner balance 19.958,56 → 19.963,56 CCD (exactly +5 CCD);
+   `GET /audit` shows chain `ok: true`, 10 records (5 × `payment_required` +
+   5 × `served`); anchor tx `ff1db49c…` (`RegisterData` `delphi/v1`, head seq 6)
+   after the 3rd pack.
 
-## Step 12 — Video demo ≤3 min [USER] — BLOCKED (needs step 11)
+Note: the buyer badge-check initially returned `badge_valid: false` for ~10
+minutes after `set_agent_uri` — the REST badge-check service was serving the
+stale (pre-rebuild) card from GitHub's raw CDN cache / its own cache, while
+MCP `agents_by_owner` already showed the new hash. It resolved itself
+(`badge_valid: true`, `issues: []`); no code change was needed. If it recurs,
+wait + re-check `verify-agent-card` (fetched `sha256_hex` is the signal).
+
+## Step 11 — Collect evidence links — DONE ✓ 4 Des 2026 ~21:30 WIB
+
+All links in `concordium/EVIDENCE.md`: Delphi registration tx, `set_agent_uri`
+tx, buyer registration + `set_agent_uri` txs, 5 x402 payment txs, audit-log
+anchor tx, both badge-check links, both agent-card URLs, repo URL.
+Minimum 3 CCDScan testnet links exceeded (9 txs total).
+
+## Step 12 — Video demo ≤3 min [USER] — READY TO RECORD (needs step 11 — done)
 
 Screen recording: registration → badge-check → pay 1 CCD → pack received
-(+ audit log). Keep under 3 minutes.
+(+ audit log). Keep under 3 minutes. The sidecar is running live on
+`http://localhost:4022` on the VM; re-run the buyer flow any time with the
+commands in `concordium/README.md` ("Re-running the live demo"). Suggested
+shots: (1) badge-check JSON for `JyP9X7b2cpmcuXwF1VmGY` showing
+`badge_valid: true`; (2) `GET /v1/evidence-pack` returning 402, then the paid
+200 with `payment.tx` + explorer link; (3) `GET /audit` showing chain
+`ok: true` + the anchor; (4) CCDScan testnet page of one payment tx.
 
-## Step 13 — Submit on Encode [USER] — BLOCKED (needs step 12)
+## Step 13 — Submit on Encode [USER] — READY (needs step 12)
 
 Submit via the Encode project page: description + public repo + video +
 explorer links + path to production (mainnet: ID card + liveness via an
 Identity Provider; KTP as the ID-card option — mark as unverified which IDP
-accepts it; no promises beyond that).
+accepts it; no promises beyond that). All links are collected in
+`concordium/EVIDENCE.md` — copy them into the submission. Deadline:
+**10 Des 2026 06:59 WIB**.

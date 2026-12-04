@@ -25,33 +25,50 @@ agent — the user steps below are done by the user in their own wallet.
 concordium/
   README.md                  this file
   RUNBOOK.md                 exact step-by-step (done / blocked / how-to)
+  EVIDENCE.md                all evidence links, ready for the submission
   mcp.mjs                    MCP client (initialize handshake first!)
   build-card.mjs             builds agent-card.json via MCP build_agent_card
-  agent-card.content.json    card content (name, description, skills, services)
+  agent-card.content.json    Delphi card content
+  agent-card.buyer.content.json  demo buyer card content
   contracts.testnet.json     confirmed testnet contract addresses
+  testnet-accounts/          identity + demo accounts (buyer/sponsor) + buy.mjs
   x402-sidecar/              Hono + @x402/concordium evidence-pack shop
     src/                     server, gateway, registry, settler, audit, anchor,
                              policy, evidence, sign-submit, smoke
     data/evidence-pack-sample.json
 ```
 
-## Status (4 Des 2026 ~00:15 WIB)
+## Re-running the live demo (for the video)
+
+```sh
+# sidecar (from concordium/x402-sidecar; sponsor key from testnet-accounts/keys/accounts.json — never print it)
+DELPHI_PAY_TO=41AEdvgc34kNerwyjdPBdtt4B1yeAqJwz6LxhJ2u8jGWf3tJT7 \
+DELPHI_SPONSOR_ADDRESS=3RLUgoSJi5372ayfXseti7YLdpaDn17jSTDub6PinvrsqguFB9 \
+DELPHI_SPONSOR_KEY=<sponsor 64-hex key> npm start
+# buyer (from concordium/testnet-accounts)
+DELPHI_BUYER_BADGE=JyP9XuZFjuibkmv33gFeY \
+DELPHI_BUYER_ADDRESS=3jLbQS9eQyn75fHe1ev6mgXd2JWvnnGn7e3MRiMJmmZdK1k1XT \
+DELPHI_BUYER_KEY=<buyer 64-hex key> DELPHI_BUY_COUNT=1 node buy.mjs
+# then: curl -s http://localhost:4022/audit
+```
+
+## Status (4 Des 2026 ~21:30 WIB)
 
 | Step | Status |
 |---|---|
+| 1. Wallet + faucet | **DONE ✓ 3 Des 23:38** — owner `41AEdvgc…` (20.000 CCD faucet, tx `9c6f4254…f61`) |
+| 2. Encode project page | **DONE ✓ 3 Des** — "Delphi Evidence-Mining Agent — Trusted Agent with Verified Identity + x402"; Checkpoint 1 question sent via "Ask Yashar" (answer to abidilumam09@gmail.com); Discord question still needs user's Discord login |
+| 3. Testnet identity | **DONE ✓ 4 Des ~21:00** — identity issued via testnet IP 0 (no KYC); demo accounts created on this VM in `concordium/testnet-accounts/` (buyer + sponsor, each faucet-funded 20.000 CCD) |
 | 4. Testnet contracts | **DONE** — CIS-8004 `<12802,0>`, CIS-8 `<12801,0>` (MCP `contract_info` + REST badge-check, two sources agree) |
-| 5. Agent Card | **SCAFFOLDED** — content + `build-card.mjs` ready; needs `DELPHI_OWNER_ACCOUNT` (user wallet, step 1) |
-| 9. x402 sidecar | **DONE (scaffolded + smoke-tested 6/6)** — needs testnet accounts to run live (step 3) |
-| 1. Wallet + faucet | **BLOCKED — user** (see RUNBOOK step 1) |
-| 2. Encode project page | **BLOCKED — user** (see RUNBOOK step 2; Checkpoint 1 eligibility still unverified — ask in Discord/office hours) |
-| 3. Testnet identity | **BLOCKED — user** (see RUNBOOK step 3) |
-| 6. CIS-8 binding | **BLOCKED — needs EVM key** (see RUNBOOK step 6; native-only registration remains valid without it) |
-| 7. Register on chain | **BLOCKED — needs steps 1, 3, 5** |
-| 8. Verify badge | **BLOCKED — needs step 7** |
-| 10. Live demo test | **BLOCKED — needs step 9 live + a second buyer agent** |
-| 11. Evidence links | **BLOCKED — needs step 10** |
-| 12. Video demo | **BLOCKED — user** (needs step 11) |
-| 13. Encode submit | **BLOCKED — user** (needs step 12) |
+| 5. Agent Card | **DONE ✓** — Delphi card pinned (sha256 `ce21d714…`, token 1707); buyer card pinned (sha256 `b4eedf3c…`, token 1749) |
+| 6. CIS-8 binding | **SKIPPED** — EVM private key holder unknown; native-only registration remains valid (noted as follow-up in the submission) |
+| 7. Register on chain | **DONE ✓** — Delphi agent **#1707** (tx `8edf43e2…`, block 51.628.602) + buyer agent **#1749** (tx `adc8968c…`, block 51.666.923) |
+| 8. Verify badge | **DONE ✓** — Delphi badge `JyP9X7b2cpmcuXwF1VmGY` badge-check VALID; buyer badge `JyP9XuZFjuibkmv33gFeY` badge-check VALID (both: all checks true, hash matches) |
+| 9. x402 sidecar | **DONE ✓ LIVE** — sidecar running on `http://localhost:4022` (testnet); smoke 6/6; sponsor = demo sponsor account, fee sponsored |
+| 10. Live demo test | **DONE ✓ 4 Des ~21:16–21:21 WIB** — buyer agent #1749 bought **5 packs × 1 CCD** end-to-end (402 → pay → served); all 5 payment txs finalized `success`; owner received exactly +5 CCD; audit chain `ok: true` (10 records) + 1 `RegisterData` anchor tx |
+| 11. Evidence links | **DONE ✓** — see `EVIDENCE.md` (all tx hashes, badge-checks, cards, repo) |
+| 12. Video demo | **TODO — user** (needs step 11 — ready; see RUNBOOK step 12) |
+| 13. Encode submit | **TODO — user** (needs step 12; deadline **10 Des 06:59 WIB**) |
 
 ## Confirmed testnet facts (no guessing)
 

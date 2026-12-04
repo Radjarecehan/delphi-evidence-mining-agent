@@ -6,6 +6,7 @@
 
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
+import { rmSync } from "node:fs";
 import { AccountAddress } from "@concordium/web-sdk";
 
 const PORT = 4029;
@@ -20,6 +21,11 @@ const env = {
   DELPHI_ANCHORS_FILE: "data/anchors.smoke.jsonl",
 };
 
+// Start from a clean smoke log: the audit file persists across runs, and the
+// "2 refused requests" check counts all records in it. Clear BEFORE spawn so
+// the server loads an empty log.
+rmSync("data/audit.smoke.jsonl", { force: true });
+rmSync("data/anchors.smoke.jsonl", { force: true });
 const child = spawn("node", ["src/server.mjs"], { env, stdio: ["ignore", "pipe", "pipe"] });
 let serverLog = "";
 child.stdout.on("data", (d) => (serverLog += d));

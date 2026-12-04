@@ -1,0 +1,60 @@
+{
+  "network": "testnet",
+  "contract_address": {
+    "index": 12802,
+    "subindex": 0
+  },
+  "receive_name": "CIS-8004.setAgentURI",
+  "parameter_json": {
+    "token_id": "d506000000000000",
+    "agent_uri": {
+      "Some": [
+        "https://raw.githubusercontent.com/Radjarecehan/delphi-evidence-mining-agent/concordium/concordium/agent-card.buyer.json"
+      ]
+    },
+    "metadata_hash": {
+      "Some": [
+        [
+          180,
+          238,
+          223,
+          60,
+          29,
+          126,
+          96,
+          191,
+          85,
+          126,
+          135,
+          57,
+          29,
+          2,
+          235,
+          80,
+          90,
+          238,
+          201,
+          252,
+          161,
+          133,
+          209,
+          107,
+          34,
+          2,
+          127,
+          243,
+          105,
+          245,
+          72,
+          16
+        ]
+      ]
+    }
+  },
+  "parameter_hex": "08d506000000000000017700000068747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f5261646a617265636568616e2f64656c7068692d65766964656e63652d6d696e696e672d6167656e742f636f6e636f726469756d2f636f6e636f726469756d2f6167656e742d636172642e62757965722e6a736f6e01b4eedf3c1d7e60bf557e87391d02eb505aeec9fca185d16b22027ff369f54810",
+  "suggested_energy": 30000,
+  "sender": "3jLbQS9eQyn75fHe1ev6mgXd2JWvnnGn7e3MRiMJmmZdK1k1XT",
+  "notes": [
+    "token_id is encoded in CIS-2 TokenIdU64 form: [0x08][8 LE bytes] (9 bytes total). See CIS-8004 v1.1 §4.2.1."
+  ]
+}
